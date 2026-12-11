@@ -41,7 +41,9 @@ An in-game **BepInEx 6 (IL2CPP)** mod for **Stage Tour** that adds full **Keybin
 
 ## Screenshots
 
-<!-- Drag-and-drop screenshots here or in docs/ -->
+![Stage Tour Keybind Manager (F9)](docs/keybind-manager.jpg)
+
+![In-Game Menu with Updated Prompts](docs/in-game-menu.jpg)
 
 ---
 
