@@ -1,0 +1,349 @@
+<Window x:Class="StageTourRemapper.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="STAGE TOUR — Input Remapper"
+        Width="940" Height="680"
+        MinWidth="820" MinHeight="540"
+        Background="#111318"
+        Foreground="#E6E9EF"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+
+        <Style x:Key="DarkButton" TargetType="Button">
+            <Setter Property="Background" Value="#232834"/>
+            <Setter Property="Foreground" Value="#E6E9EF"/>
+            <Setter Property="BorderBrush" Value="#343B4D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#2D3444"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#1B202A"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="AccentButton" TargetType="Button" BasedOn="{StaticResource DarkButton}">
+            <Setter Property="Background" Value="#3B82F6"/>
+            <Setter Property="BorderBrush" Value="#60A5FA"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#2563EB"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="DarkCheckBox" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#CBD5E1"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#181C24" BorderBrush="#262C3A" BorderThickness="1" CornerRadius="10" Padding="16,12" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="STAGE TOUR // INPUT REMAPPER" FontSize="18" FontWeight="Bold" Foreground="#F8FAFC"/>
+                    <TextBlock Text="Auto-detects Keyboard, XInput Gamepads, HID Guitars/Drums &amp; USB MIDI E-Drums  •  Emergency Stop: Ctrl+Shift+F12"
+                               FontSize="11.5" Foreground="#94A3B8" Margin="0,3,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border x:Name="FocusBadge" Background="#1E2430" BorderBrush="#334155" BorderThickness="1" CornerRadius="14" Padding="10,5" Margin="0,0,10,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="FocusDot" Width="8" Height="8" Fill="#64748B" Margin="0,0,7,0"/>
+                            <TextBlock x:Name="FocusText" Text="StageTour: Not Focused" FontSize="12" Foreground="#CBD5E1"/>
+                        </StackPanel>
+                    </Border>
+
+                    <ToggleButton x:Name="EnableToggle" Click="EnableToggle_Click" Cursor="Hand" MinWidth="150">
+                        <ToggleButton.Template>
+                            <ControlTemplate TargetType="ToggleButton">
+                                <Border x:Name="ToggleBorder" Background="#272D3B" BorderBrush="#3E475C" BorderThickness="1" CornerRadius="8" Padding="14,8">
+                                    <TextBlock x:Name="ToggleLabel" Text="REMAPPING: OFF" FontWeight="Bold" FontSize="12.5" Foreground="#E2E8F0" HorizontalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsChecked" Value="True">
+                                        <Setter TargetName="ToggleBorder" Property="Background" Value="#15803D"/>
+                                        <Setter TargetName="ToggleBorder" Property="BorderBrush" Value="#22C55E"/>
+                                        <Setter TargetName="ToggleLabel" Property="Text" Value="REMAPPING: ACTIVE"/>
+                                        <Setter TargetName="ToggleLabel" Property="Foreground" Value="#FFFFFF"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </ToggleButton.Template>
+                    </ToggleButton>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Controls Strip -->
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="Profile:" VerticalAlignment="Center" Foreground="#94A3B8" Margin="0,0,8,0"/>
+                <ComboBox x:Name="ProfileCombo" Width="185" Height="32" SelectionChanged="ProfileCombo_SelectionChanged"
+                          Background="#1E232E" Foreground="#111318" FontWeight="SemiBold" Margin="0,0,10,0"/>
+                <Button x:Name="WizardButton" Content="⚡ Auto-Bind Wizard" Style="{StaticResource AccentButton}" Click="WizardButton_Click" Margin="0,0,8,0"/>
+                <Button Content="+ Add Action" Style="{StaticResource DarkButton}" Click="AddAction_Click" Margin="0,0,8,0"/>
+                <Button Content="↻ Refresh Devices" Style="{StaticResource DarkButton}" Click="RefreshDevices_Click"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <CheckBox x:Name="OnlyWhenFocusedCheck" Content="Only when game focused" Style="{StaticResource DarkCheckBox}"
+                          IsChecked="True" Checked="OptionCheck_Changed" Unchecked="OptionCheck_Changed" Margin="0,0,14,0"/>
+                <CheckBox x:Name="SuppressOriginalCheck" Content="Suppress original key" Style="{StaticResource DarkCheckBox}"
+                          IsChecked="True" Checked="OptionCheck_Changed" Unchecked="OptionCheck_Changed"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Connected Devices & Live Input Monitor -->
+        <Border Grid.Row="2" Background="#161A22" BorderBrush="#252B38" BorderThickness="1" CornerRadius="8" Padding="12,8" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="Detected Devices:" FontSize="12" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <ItemsControl x:Name="DevicesList">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel Orientation="Horizontal"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#202634" BorderBrush="#323B4E" BorderThickness="1" CornerRadius="12" Padding="9,3" Margin="0,0,6,0" ToolTip="{Binding Detail}">
+                                    <TextBlock Text="{Binding Name}" FontSize="11.5" Foreground="#CBD5E1"/>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <Border Grid.Column="1" Background="#1E2430" BorderBrush="#334155" BorderThickness="1" CornerRadius="6" Padding="10,4" Margin="10,0,0,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Last Input: " FontSize="11.5" Foreground="#94A3B8"/>
+                        <TextBlock x:Name="LastInputText" Text="None yet (press any button)" FontSize="11.5" FontWeight="SemiBold" Foreground="#38BDF8"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Wizard Banner (visible only during Auto-Bind Wizard) -->
+        <Border x:Name="WizardBanner" Grid.Row="3" Visibility="Collapsed"
+                Background="#1E293B" BorderBrush="#3B82F6" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock x:Name="WizardPromptText" Text="Press any button on Keyboard / Gamepad / Guitar / Drums..." FontSize="14" FontWeight="Bold" Foreground="#F8FAFC"/>
+                    <TextBlock x:Name="WizardSubText" Text="Step 1 of 11" FontSize="12" Foreground="#93C5FD" Margin="0,2,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Skip" Style="{StaticResource DarkButton}" Click="WizardSkip_Click" Margin="0,0,8,0"/>
+                    <Button Content="Cancel" Style="{StaticResource DarkButton}" Click="WizardCancel_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Mappings List -->
+        <Border Grid.Row="4" Background="#161A22" BorderBrush="#252B38" BorderThickness="1" CornerRadius="8" Padding="8">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Column Headers -->
+                <Grid Grid.Row="0" Margin="8,4,8,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="24"/>
+                        <ColumnDefinition Width="220"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="220"/>
+                        <ColumnDefinition Width="42"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="1" Text="GAME ACTION" FontSize="11" FontWeight="Bold" Foreground="#64748B"/>
+                    <TextBlock Grid.Column="2" Text="YOUR INPUT (AUTO-DETECTED)" FontSize="11" FontWeight="Bold" Foreground="#64748B"/>
+                    <TextBlock Grid.Column="3" Text="SENDS KEY TO STAGE TOUR" FontSize="11" FontWeight="Bold" Foreground="#64748B"/>
+                </Grid>
+
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl x:Name="MappingsList">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#1C212B" BorderBrush="#293040" BorderThickness="1" CornerRadius="6" Padding="8,7" Margin="0,0,0,6">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="24"/>
+                                            <ColumnDefinition Width="220"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="220"/>
+                                            <ColumnDefinition Width="42"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Live Pressed Indicator -->
+                                        <Ellipse Width="10" Height="10" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                            <Ellipse.Style>
+                                                <Style TargetType="Ellipse">
+                                                    <Setter Property="Fill" Value="#334155"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsPressed}" Value="True">
+                                                            <Setter Property="Fill" Value="#22C55E"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Ellipse.Style>
+                                        </Ellipse>
+
+                                        <!-- Action Name -->
+                                        <TextBox Grid.Column="1" Text="{Binding ActionName, UpdateSourceTrigger=PropertyChanged}"
+                                                 Background="Transparent" Foreground="#F1F5F9" BorderThickness="0"
+                                                 FontSize="13" FontWeight="SemiBold" VerticalContentAlignment="Center"
+                                                 LostFocus="ActionName_LostFocus"/>
+
+                                        <!-- Source Input -->
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Button Click="BindSource_Click" Tag="{Binding}" MinWidth="190" Padding="10,5">
+                                                <Button.Style>
+                                                    <Style TargetType="Button" BasedOn="{StaticResource DarkButton}">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsListeningSource}" Value="True">
+                                                                <Setter Property="Background" Value="#B45309"/>
+                                                                <Setter Property="BorderBrush" Value="#F59E0B"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Button.Style>
+                                                <TextBlock>
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Text" Value="{Binding SourceDisplay}"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsListeningSource}" Value="True">
+                                                                    <Setter Property="Text" Value="Press any button..."/>
+                                                                    <Setter Property="Foreground" Value="#FEF3C7"/>
+                                                                    <Setter Property="FontWeight" Value="Bold"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+                                            </Button>
+
+                                            <Button Content="×" ToolTip="Clear binding" Style="{StaticResource DarkButton}"
+                                                    Click="ClearSource_Click" Tag="{Binding}" Padding="8,5" Margin="6,0,0,0"/>
+                                        </StackPanel>
+
+                                        <!-- Target Key -->
+                                        <Button Grid.Column="3" Click="BindTarget_Click" Tag="{Binding}" MinWidth="150" HorizontalAlignment="Left" Padding="10,5">
+                                            <Button.Style>
+                                                <Style TargetType="Button" BasedOn="{StaticResource DarkButton}">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsListeningTarget}" Value="True">
+                                                            <Setter Property="Background" Value="#1D4ED8"/>
+                                                            <Setter Property="BorderBrush" Value="#60A5FA"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                            <TextBlock>
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Text" Value="{Binding TargetKeyDisplay}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding IsListeningTarget}" Value="True">
+                                                                <Setter Property="Text" Value="Press a key..."/>
+                                                                <Setter Property="FontWeight" Value="Bold"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </Button>
+
+                                        <!-- Remove Row -->
+                                        <Button Grid.Column="4" Content="🗑" ToolTip="Remove action" Style="{StaticResource DarkButton}"
+                                                Click="RemoveAction_Click" Tag="{Binding}" Padding="6,5"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- Footer -->
+        <Grid Grid.Row="5" Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="Target Process (.exe name without .exe):" FontSize="12" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <TextBox x:Name="TargetProcessBox" Width="130" Height="26" VerticalContentAlignment="Center"
+                         Background="#1C212B" Foreground="#E2E8F0" BorderBrush="#334155" Padding="6,0"
+                         LostFocus="TargetProcessBox_LostFocus"/>
+            </StackPanel>
+
+            <TextBlock x:Name="StatusText" Grid.Column="1" Text="Ready. Click 'Auto-Bind Wizard' or any row's button to bind."
+                       FontSize="12" Foreground="#94A3B8" VerticalAlignment="Center" Margin="16,0"/>
+
+            <Button Grid.Column="2" Content="Reset Defaults" Style="{StaticResource DarkButton}" Click="ResetDefaults_Click"/>
+        </Grid>
+    </Grid>
+</Window>

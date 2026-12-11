@@ -1,0 +1,11 @@
+bin/
+obj/
+release/
+_ref/
+.vs/
+*.user
+*.suo
+profiles.json
+StageTourKeybindsPlugin/bin/
+StageTourKeybindsPlugin/obj/
+StageTourKeybindsPlugin/release/
