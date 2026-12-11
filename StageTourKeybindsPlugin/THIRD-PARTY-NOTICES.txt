@@ -1,0 +1,12 @@
+Stage Tour Keybind Manager bundles the following third-party software in its WithBepInEx release:
+
+1. BepInEx 6.0.0-be.793 (Unity IL2CPP, win-x64)
+   - Repository: https://github.com/BepInEx/BepInEx (commit dbc82f05b8ea34833de5b6a723eb60dd8398e0b1)
+   - License: GNU Lesser General Public License v2.1 (LGPL-2.1)
+   - Unmodified official build from https://builds.bepinex.dev/projects/bepinex_be
+
+2. YARG Fret Meshes (converted .obj files in FretMeshes/)
+   - Repository: https://github.com/YARC-Official/YARG
+   - Used for the optional [EXPERIMENTAL] fret button styles.
+
+Stage Tour is a trademark of RedOctane Games LLC. This project is unofficial and not affiliated with or endorsed by RedOctane Games.
