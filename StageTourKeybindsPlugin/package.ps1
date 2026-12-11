@@ -22,8 +22,16 @@ $releaseDir = (Resolve-Path "release").Path
 
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 
-function Copy-PluginFiles([string]$rootDir) {
-    $pluginDest = Join-Path $rootDir "BepInEx\plugins\StageTourKeybinds"
+function Stage-Package([string]$stageDir, [bool]$includeBepInEx) {
+    New-Item -ItemType Directory -Force -Path $stageDir | Out-Null
+    $gamePayload = Join-Path $stageDir "game"
+    New-Item -ItemType Directory -Force -Path $gamePayload | Out-Null
+
+    if ($includeBepInEx) {
+        [System.IO.Compression.ZipFile]::ExtractToDirectory((Resolve-Path $BepInExZip), $gamePayload)
+    }
+
+    $pluginDest = Join-Path $gamePayload "BepInEx\plugins\StageTourKeybinds"
     New-Item -ItemType Directory -Force -Path $pluginDest | Out-Null
     Copy-Item "bin\Release\net6.0\StageTourKeybinds.dll" $pluginDest -Force
 
@@ -33,13 +41,15 @@ function Copy-PluginFiles([string]$rootDir) {
         New-Item -ItemType Directory -Force -Path $meshesDest | Out-Null
         Copy-Item "$meshesSrc\*.obj" $meshesDest -Force
     }
-    Copy-Item "THIRD-PARTY-NOTICES.txt" $rootDir -Force
+
+    Copy-Item "dist\Install.bat", "dist\Uninstall.bat" $stageDir -Force
+    Copy-Item "dist\scripts" (Join-Path $stageDir "scripts") -Recurse -Force
+    Copy-Item "THIRD-PARTY-NOTICES.txt" $stageDir -Force
 }
 
 # 1. Plugin-only zip
 $stagePlugin = Join-Path $releaseDir "plugin-only"
-New-Item -ItemType Directory -Force -Path $stagePlugin | Out-Null
-Copy-PluginFiles $stagePlugin
+Stage-Package $stagePlugin $false
 $zipPlugin = Join-Path $releaseDir "$name.zip"
 [System.IO.Compression.ZipFile]::CreateFromDirectory($stagePlugin, $zipPlugin, [System.IO.Compression.CompressionLevel]::Optimal, $false)
 Write-Host "Created $zipPlugin" -ForegroundColor Green
@@ -47,9 +57,7 @@ Write-Host "Created $zipPlugin" -ForegroundColor Green
 # 2. All-in-one zip (with BepInEx 6)
 if ($BepInExZip -and (Test-Path $BepInExZip)) {
     $stageFull = Join-Path $releaseDir "with-bepinex"
-    New-Item -ItemType Directory -Force -Path $stageFull | Out-Null
-    [System.IO.Compression.ZipFile]::ExtractToDirectory((Resolve-Path $BepInExZip), $stageFull)
-    Copy-PluginFiles $stageFull
+    Stage-Package $stageFull $true
     $zipFull = Join-Path $releaseDir "$name-WithBepInEx.zip"
     [System.IO.Compression.ZipFile]::CreateFromDirectory($stageFull, $zipFull, [System.IO.Compression.CompressionLevel]::Optimal, $false)
     Write-Host "Created $zipFull" -ForegroundColor Green

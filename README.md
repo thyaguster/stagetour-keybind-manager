@@ -8,17 +8,19 @@ An in-game **BepInEx 6 (IL2CPP)** mod for **Stage Tour** that adds full **Keybin
 
 ### Option A — First time installing a mod (All-in-One)
 1. Download **`StageTourKeybindManager-v1.0.0-WithBepInEx.zip`** from [**Releases**](../../releases/latest).
-2. Open your **STAGE TOUR** game folder (the folder containing `StageTour.exe`).
-   - *Steam:* Right-click **Stage Tour** → **Manage** → **Browse local files**.
-3. Extract the zip directly into that folder (so `winhttp.dll` and `BepInEx/` sit next to `StageTour.exe`).
+2. Extract the zip anywhere (e.g. your Downloads folder).
+3. Double-click **`Install.bat`** — it will automatically find your Steam `STAGE TOUR` folder (or let you paste a custom folder).
+   - *(Manual install: copy the contents of the `game/` folder into your `STAGE TOUR` folder where `StageTour.exe` is.)*
 4. Launch `StageTour.exe`.
-   - **First launch only:** A console window will appear for 2–5 minutes while BepInEx sets itself up (needs internet). This only happens once.
+   - **First launch only:** A console window will appear for 2–5 minutes while BepInEx sets up (needs internet). This only happens once.
 5. Once in the game, press **`F9`** to open the Keybind Manager.
 
 ### Option B — You already have Encore / BepInEx 6 installed
 1. Download **`StageTourKeybindManager-v1.0.0.zip`** (Plugin Only) from [**Releases**](../../releases/latest).
-2. Extract it into your **STAGE TOUR** folder (where `StageTour.exe` is).
+2. Extract the zip and double-click **`Install.bat`** (or copy `game/BepInEx/` into your `STAGE TOUR` folder).
 3. Launch the game and press **`F9`**.
+
+To uninstall later, run **`Uninstall.bat`**.
 
 ---
 
