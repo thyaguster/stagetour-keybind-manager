@@ -19,7 +19,7 @@ namespace StageTourKeybinds
     [BepInPlugin(Guid, Name, Version)]
     public class Plugin : BasePlugin
     {
-        public const string Guid = "com.tiago.stagetour.keybinds";
+        public const string Guid = "com.thyaguster.stagetour.keybinds";
         public const string Name = "StageTourKeybinds";
         public const string Version = "1.0.0";
 

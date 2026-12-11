@@ -35,7 +35,7 @@ To uninstall later, run **`Uninstall.bat`**.
 - **No-Intros & Skip Splash:**
   - **Skip Intros (`ON` by default):** Skips startup logo videos.
   - **Skip Splash (`OFF` by default):** Skips the "Press any button" screen straight to the Main Menu.
-  - Toggle both anytime in the bottom-right of the `F9` overlay (or in `BepInEx/config/com.tiago.stagetour.keybinds.cfg`).
+  - Toggle both anytime in the bottom-right of the `F9` overlay (or in `BepInEx/config/com.thyaguster.stagetour.keybinds.cfg`).
 - **Experimental Tab (`[EXPERIMENTAL]`):**
   - Optional custom fret button meshes (`YARG Rect`, `YARG Circ`, `YARG AF`) with press/hit/sustain animations, plus custom **Lane Colors**.
 
